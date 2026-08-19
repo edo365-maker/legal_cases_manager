@@ -21,3 +21,18 @@ jobs:
 
       - name: Build iOS
         run: flutter build ios --release --no-codesign
+
+      - name: Create Payload folder
+        run: |
+          mkdir -p Payload
+          cp -R build/ios/iphoneos/Runner.app Payload/
+
+      - name: Create IPA
+        run: |
+          zip -r legal_cases_manager.ipa Payload
+
+      - name: Upload iOS App
+        uses: actions/upload-artifact@v4
+        with:
+          name: legal-cases-manager-ios
+          path: legal_cases_manager.ipa
